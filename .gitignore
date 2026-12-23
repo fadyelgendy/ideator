@@ -1,0 +1,5 @@
+bin/
+frontend/node_modules/
+frontend/dist/
+frontend/public/icons/
+frontend/src/icons.json

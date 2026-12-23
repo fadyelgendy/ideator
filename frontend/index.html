@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sable</title>
+</head>
+<body>
+  <div id="app">
+    <nav id="rail" aria-label="Views"></nav>
+    <aside id="sidebar">
+      <section id="view-files" class="view"></section>
+      <section id="view-search" class="view" hidden></section>
+      <section id="view-git" class="view" hidden></section>
+    </aside>
+    <div id="split-side" class="split split-v" role="separator" aria-orientation="vertical"></div>
+    <main id="main">
+      <div id="tabs" role="tablist"></div>
+      <div id="stage">
+        <div id="editor" hidden></div>
+        <div id="diff" hidden></div>
+        <div id="welcome"></div>
+      </div>
+      <div id="split-term" class="split split-h" role="separator" aria-orientation="horizontal" hidden></div>
+      <section id="terminal" hidden>
+        <header id="term-bar"></header>
+        <div id="term-hosts"></div>
+      </section>
+    </main>
+    <footer id="status"></footer>
+  </div>
+  <div id="overlay" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
