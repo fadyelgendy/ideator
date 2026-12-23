@@ -12,6 +12,20 @@ A small, fast desktop code editor built with Go and [Wails v3](https://wails.io)
 - Tabs, find and replace, multiple cursors, code folding, light and dark themes
 - Notices files changed by other programs and will not silently overwrite them
 
+## Download
+
+Ready-made builds are on the [Releases page](https://github.com/fadyelgammal/ideator/releases/latest):
+
+| System | File |
+|--------|------|
+| macOS (Apple Silicon) | `ideator-macos-arm64.zip` |
+| Windows | `ideator-windows-amd64.zip` |
+| Linux | `ideator-linux-x86_64.tar.gz`, `ideator-linux-aarch64.tar.gz` |
+
+The builds carry no developer certificate. On macOS, when the first open is refused, allow it under
+System Settings, Privacy & Security, or run `xattr -d com.apple.quarantine /Applications/Ideator.app`.
+On Windows, choose More info, then Run anyway.
+
 ## Build
 
 You need Go 1.26+, Node 22.12+, git, and:
@@ -37,6 +51,19 @@ After that, `ideator path/to/folder` opens a folder. Ideator remembers the last 
 menu entry and icons. Off Linux the Linux build runs in Docker (`LINUX_PLATFORM=linux/arm64`
 for an ARM machine). There, unpack the tarball and copy `bin/` and `share/` to `/usr/local`
 or `~/.local`, or run `sudo make install`, so menus and the dock find the icon.
+
+## Release
+
+Pushing a tag such as `v0.1.0` makes [GitHub Actions](.github/workflows/release.yml) build the same
+archives and publish them as a GitHub Release. The tag's message becomes the release notes.
+
+```sh
+git tag -a v0.1.1 -m "What changed"
+git push origin v0.1.1
+```
+
+The version the app reports comes from `build/Info.plist` and `build/windows/info.json`. Run `make icons`
+after changing the latter, because it is compiled into the Windows exe.
 
 ## Shortcuts (use Cmd instead of Ctrl on macOS)
 

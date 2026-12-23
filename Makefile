@@ -11,7 +11,7 @@ LINUX_PLATFORM ?= linux/amd64
 LINUX_IMAGE := ideator-linux:$(lastword $(subst /, ,$(LINUX_PLATFORM)))
 OUT     ?= bin/$(APP)
 
-.PHONY: build binary run app windows linux linux-package install test icons release clean
+.PHONY: build binary run app windows linux linux-package macos-package windows-package install test icons release clean
 
 frontend/node_modules: frontend/package.json
 	cd frontend && npm install
@@ -41,9 +41,15 @@ app: build
 	cp build/darwin/icon.icns bin/Ideator.app/Contents/Resources/icon.icns
 	codesign --force --sign - bin/Ideator.app
 
+macos-package: app
+	ditto -c -k --sequesterRsrc --keepParent bin/Ideator.app bin/ideator-macos-$(shell uname -m).zip
+
 # Windows: cross-compiles from macOS or Linux.
 windows: frontend/dist
 	GOOS=windows GOARCH=$(ARCH) CGO_ENABLED=0 go build -tags production -trimpath -ldflags "$(LDFLAGS) -H windowsgui" -o bin/$(APP).exe .
+
+windows-package: windows
+	cd bin && rm -f ideator-windows-$(ARCH).zip && zip -q -X ideator-windows-$(ARCH).zip $(APP).exe
 
 # Linux needs GTK 4 and WebKitGTK, so from macOS it builds inside Docker.
 linux: frontend/dist
@@ -86,9 +92,7 @@ icons: frontend/node_modules
 	done
 
 # Everything to publish for the three desktops, in bin/.
-release: app windows linux
-	ditto -c -k --sequesterRsrc --keepParent bin/Ideator.app bin/ideator-macos-$(shell uname -m).zip
-	cd bin && rm -f ideator-windows-$(ARCH).zip && zip -q -X ideator-windows-$(ARCH).zip $(APP).exe
+release: macos-package windows-package linux
 
 clean:
 	rm -rf bin frontend/dist frontend/node_modules
