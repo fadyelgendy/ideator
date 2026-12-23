@@ -14,7 +14,7 @@ A small, fast desktop code editor built with Go and [Wails v3](https://wails.io)
 
 ## Download
 
-Ready-made builds are on the [Releases page](https://github.com/fadyelgammal/ideator/releases/latest):
+Ready-made builds are on the [Releases page](https://github.com/fadyelgendy/ideator/releases/latest):
 
 | System | File |
 |--------|------|
