@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Ideator
+Comment=A small, fast code editor
+Exec=ideator %F
+Terminal=false
+Type=Application
+Icon=ideator
+Categories=Development;TextEditor;
+StartupWMClass=ideator

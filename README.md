@@ -1,4 +1,4 @@
-# Sable
+# Ideator
 
 A small, fast desktop code editor built with Go and [Wails v3](https://wails.io).
 
@@ -20,17 +20,23 @@ You need Go 1.26+, Node 22.12+, git, and:
 |---------|-------------|
 | macOS   | Xcode command line tools (`xcode-select --install`) |
 | Windows | WebView2 runtime (already on Windows 11 and most Windows 10) |
-| Linux   | `sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev` (Ubuntu 24.04 names) |
+| Linux   | `sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev` (Ubuntu 24.04 names; Wails needs GTK 4.14 or newer) |
 
 The first build downloads dependencies and creates `go.sum`.
 
 ```sh
 make run DIR=~/code/myproject   # macOS / Linux
-make app                        # macOS: bin/Sable.app
-powershell -ExecutionPolicy Bypass -File build.ps1   # Windows: bin\sable.exe
+make app                        # macOS: bin/Ideator.app
+powershell -ExecutionPolicy Bypass -File build.ps1   # Windows: bin\ideator.exe
 ```
 
-After that, `sable path/to/folder` opens a folder. Sable remembers the last one.
+After that, `ideator path/to/folder` opens a folder. Ideator remembers the last one.
+
+`make release` builds all three desktops into `bin/`: the zipped macOS app, the zipped
+`ideator.exe` (cross-compiled from macOS or Linux) and a Linux tarball that carries the
+menu entry and icons. Off Linux the Linux build runs in Docker (`LINUX_PLATFORM=linux/arm64`
+for an ARM machine). There, unpack the tarball and copy `bin/` and `share/` to `/usr/local`
+or `~/.local`, or run `sudo make install`, so menus and the dock find the icon.
 
 ## Shortcuts (use Cmd instead of Ctrl on macOS)
 
@@ -57,6 +63,8 @@ internal/workspace     files and search
 internal/gitx          git status and diffs
 internal/term          shells (PTY / ConPTY)
 frontend/src           TypeScript interface (CodeMirror 6, xterm.js)
+build/                 icons for every platform, Windows manifest and version info, Linux desktop entry
+frontend/scripts       appicon.mjs draws the app icon (`make icons`); icons.mjs copies the file icons
 ```
 
 ## Not included yet

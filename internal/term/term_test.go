@@ -21,7 +21,7 @@ func TestShellRunsAndExits(t *testing.T) {
 	if err := m.Start("1", t.TempDir(), 80, 24); err != nil {
 		t.Fatal(err)
 	}
-	if err := m.Write("1", "echo sable-$((40+2)); exit\n"); err != nil {
+	if err := m.Write("1", "echo ideator-$((40+2)); exit\n"); err != nil {
 		t.Fatal(err)
 	}
 	select {
@@ -31,7 +31,7 @@ func TestShellRunsAndExits(t *testing.T) {
 	}
 	mu.Lock()
 	defer mu.Unlock()
-	if !strings.Contains(out.String(), "sable-42") {
+	if !strings.Contains(out.String(), "ideator-42") {
 		t.Fatalf("output: %q", out.String())
 	}
 }

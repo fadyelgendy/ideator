@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"sable/internal/workspace"
+	"ideator/internal/workspace"
 )
 
 type Change struct {

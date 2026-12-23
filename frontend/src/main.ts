@@ -71,7 +71,7 @@ function renderWelcome() {
   const action = (label: string, shortcut: string, run: () => void) =>
     h("button", { onclick: run }, h("span", {}, label), h("kbd", {}, keys(shortcut)));
   $("#welcome").replaceChildren(h("div", { class: "welcome-box" },
-    h("h1", {}, state.name || "Sable"),
+    h("h1", {}, state.name || "Ideator"),
     h("p", { class: "muted" }, state.folder || "Open a folder to start editing."),
     h("div", { class: "actions" },
       action("Open folder", "Ctrl+O", openFolder),
@@ -106,7 +106,7 @@ function zoom(step: number) {
 
 async function useFolder(next: State) {
   state = next;
-  document.title = state.name ? `${state.name} - Sable` : "Sable";
+  document.title = state.name ? `${state.name} - Ideator` : "Ideator";
   resetSearch();
   renderWelcome();
   applyPreferences();
@@ -244,7 +244,7 @@ async function start() {
   term.onTerminalToggle(renderRail);
   on("fs:changed", refresh);
   window.addEventListener("focus", refresh);
-  window.addEventListener("sable:refresh", refresh);
+  window.addEventListener("ideator:refresh", refresh);
   // Commits made in the terminal touch files we may not be watching.
   setInterval(() => { if (document.visibilityState === "visible" && state.folder) refreshGit(state.folder); }, 4000);
   window.addEventListener("contextmenu", (e) => {

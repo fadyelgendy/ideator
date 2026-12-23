@@ -1,4 +1,4 @@
-module sable
+module ideator
 
 go 1.26.0
 

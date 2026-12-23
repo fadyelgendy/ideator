@@ -1,4 +1,4 @@
-// Sable is a small, fast desktop code editor.
+// Ideator is a small, fast desktop code editor.
 package main
 
 import (
@@ -22,7 +22,7 @@ var icon []byte
 func main() {
 	folder := ""
 	if len(os.Args) > 1 {
-		folder = os.Args[1] // sable path/to/project
+		folder = os.Args[1] // ideator path/to/project
 	}
 	service := NewApp(folder)
 
@@ -46,7 +46,7 @@ func main() {
 	}
 
 	app = application.New(application.Options{
-		Name:        "Sable",
+		Name:        "Ideator",
 		Description: "A small, fast code editor",
 		Icon:        icon,
 		LogLevel:    slog.LevelWarn,

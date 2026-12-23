@@ -164,7 +164,7 @@ func Write(root string, f File, force bool) (string, error) {
 		content = strings.ReplaceAll(content, "\n", "\r\n")
 	}
 	// Write to a temp file and rename, so a crash never leaves a half file.
-	tmp, err := os.CreateTemp(filepath.Dir(abs), ".sable-*")
+	tmp, err := os.CreateTemp(filepath.Dir(abs), ".ideator-*")
 	if err != nil {
 		return "", err
 	}

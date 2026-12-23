@@ -52,7 +52,7 @@ function render() {
   else body.append(...group("Staged", staged), ...group("Changes", work));
   $("#view-git").replaceChildren(
     h("header", { class: "side-head" }, h("h2", {}, "Source control"),
-      h("button", { class: "icon-btn", title: "Refresh", "aria-label": "Refresh", html: glyph.refresh, onclick: () => window.dispatchEvent(new Event("sable:refresh")) })),
+      h("button", { class: "icon-btn", title: "Refresh", "aria-label": "Refresh", html: glyph.refresh, onclick: () => window.dispatchEvent(new Event("ideator:refresh")) })),
     body,
   );
 }

@@ -1,10 +1,11 @@
 {
-  "name": "sable-frontend",
+  "name": "ideator-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "icons": "node scripts/icons.mjs",
+    "appicon": "node scripts/appicon.mjs",
     "dev": "vite",
     "build": "node scripts/icons.mjs && tsc --noEmit && vite build"
   },
@@ -33,6 +34,7 @@
     "codemirror": "^6.0.2"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "material-icon-theme": "^5.41.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.5"

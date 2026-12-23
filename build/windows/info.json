@@ -1,0 +1,14 @@
+{
+  "fixed": {
+    "file_version": "0.1.0.0"
+  },
+  "info": {
+    "0000": {
+      "ProductVersion": "0.1.0",
+      "FileDescription": "A small, fast code editor",
+      "ProductName": "Ideator",
+      "InternalName": "ideator",
+      "OriginalFilename": "ideator.exe"
+    }
+  }
+}

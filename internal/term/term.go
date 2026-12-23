@@ -70,7 +70,7 @@ func (m *Manager) Start(id, dir string, cols, rows int) error {
 	name, args := shell()
 	cmd := p.Command(name, args...)
 	cmd.Dir = dir
-	cmd.Env = append(os.Environ(), "TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=sable")
+	cmd.Env = append(os.Environ(), "TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=ideator")
 	if err := cmd.Start(); err != nil {
 		p.Close()
 		return err

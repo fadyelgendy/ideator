@@ -13,9 +13,9 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/wailsapp/wails/v3/pkg/application"
 
-	"sable/internal/gitx"
-	"sable/internal/term"
-	"sable/internal/workspace"
+	"ideator/internal/gitx"
+	"ideator/internal/term"
+	"ideator/internal/workspace"
 )
 
 const termChunk = 4096
@@ -43,9 +43,9 @@ type App struct {
 
 func (a *App) title() string {
 	if root := a.dir(); root != "" {
-		return filepath.Base(root) + " - Sable"
+		return filepath.Base(root) + " - Ideator"
 	}
-	return "Sable"
+	return "Ideator"
 }
 
 func emit(name string, data ...any) {
@@ -86,7 +86,7 @@ func settingsPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
-	return filepath.Join(dir, "sable", "settings.json")
+	return filepath.Join(dir, "ideator", "settings.json")
 }
 
 func (a *App) saveSettings() {
