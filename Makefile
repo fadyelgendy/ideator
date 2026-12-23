@@ -1,7 +1,8 @@
 # macOS and Linux. On Windows use build.ps1.
 APP     := ideator
 LDFLAGS := -s -w
-ARCH    ?= amd64            # Windows target: amd64 or arm64
+# Windows target: amd64 or arm64.
+ARCH    ?= amd64
 PREFIX  ?= /usr/local
 UNAME   := $(shell uname)
 # Linux off Linux: which Docker platform to build for, the image for it, and where
@@ -50,7 +51,7 @@ ifeq ($(UNAME),Linux)
 	$(MAKE) binary linux-package
 else
 	docker build --platform $(LINUX_PLATFORM) -t $(LINUX_IMAGE) build/linux
-	docker run --rm --user "$(shell id -u):$(shell id -g)" -e HOME=/tmp \
+	docker run --rm --platform $(LINUX_PLATFORM) --user "$(shell id -u):$(shell id -g)" -e HOME=/tmp \
 	  -v "$(CURDIR)":/src -v "$(shell go env GOMODCACHE)":/go/pkg/mod:ro $(LINUX_IMAGE) make binary linux-package OUT=bin/linux/$(APP)
 endif
 
@@ -61,7 +62,7 @@ linux-package: binary
 	cp $(OUT) bin/$(APP)-linux/bin/$(APP)
 	cp build/linux/ideator.desktop bin/$(APP)-linux/share/applications/
 	cp -R build/linux/icons/hicolor bin/$(APP)-linux/share/icons/
-	tar -czf bin/$(APP)-linux-$(shell uname -m).tar.gz -C bin/$(APP)-linux .
+	tar --owner=0 --group=0 --numeric-owner -czf bin/$(APP)-linux-$(shell uname -m).tar.gz -C bin/$(APP)-linux .
 	rm -rf bin/$(APP)-linux
 
 install: build
