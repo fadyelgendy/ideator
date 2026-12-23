@@ -62,6 +62,14 @@ git tag -a v0.1.1 -m "What changed"
 git push origin v0.1.1
 ```
 
+To publish without Actions, build locally and upload the archives with `gh`:
+
+```sh
+make release                            # macOS, Windows, Linux x86_64
+make linux LINUX_PLATFORM=linux/arm64   # Linux arm64, off Linux
+gh release create v0.1.1 bin/ideator-* --notes-from-tag
+```
+
 The version the app reports comes from `build/Info.plist` and `build/windows/info.json`. Run `make icons`
 after changing the latter, because it is compiled into the Windows exe.
 
